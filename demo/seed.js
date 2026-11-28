@@ -52,6 +52,13 @@ for (const [source, title, company, location, salaryText, hoursAgo, score, summa
       .run(row.id, score, summary, JSON.stringify(matches), JSON.stringify(gaps), ago(1));
   }
 }
+// Make each scan's counts match the jobs it actually saved.
+for (const id of [lastRun, oldRun]) {
+  const by = {};
+  for (const r of db.prepare(`SELECT source, COUNT(*) n FROM jobs WHERE run_id = ? GROUP BY source`).all(id)) by[r.source] = { added: r.n };
+  const total = Object.values(by).reduce((n, v) => n + v.added, 0);
+  db.prepare(`UPDATE runs SET new_jobs = ?, detail = ? WHERE id = ?`).run(total, JSON.stringify(by), id);
+}
 // One applied job and one removed job, so the History page has something to show.
 markApplied(db, added[2]);
 dismissJob(db, added[3], 'role', 'Too junior');
