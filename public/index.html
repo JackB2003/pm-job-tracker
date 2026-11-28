@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>PM Job Tracker</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<canvas id="bg" class="fx-canvas" aria-hidden="true"></canvas>
+<main>
+  <header class="hero">
+    <div class="brand">
+      <span class="pulse-dot" aria-hidden="true"></span>
+      <p class="eyebrow">Daily remote scan</p>
+      <h1>PM Job <span>Tracker</span></h1>
+      <p id="status" class="muted">Scanning…</p>
+    </div>
+    <div class="hero-side">
+      <div class="radar-wrap"><canvas id="radar" class="fx-canvas" aria-hidden="true"></canvas><span id="radar-cap" class="muted"></span></div>
+      <div class="btns">
+        <a id="hist" class="icon-btn nav-btn" href="history.html" aria-label="History" title="History">🕘</a>
+        <button id="fx" class="icon-btn" type="button" aria-pressed="true" aria-label="Toggle 3D effects" title="Toggle 3D effects">✦</button>
+        <button id="theme" class="icon-btn" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">◐</button>
+      </div>
+    </div>
+  </header>
+
+  <section class="stats" id="stats" aria-label="Summary">
+    <div class="stat"><b id="s-shown">–</b><span>jobs shown</span></div>
+    <div class="stat good"><b id="s-rec">–</b><span>AI recommended</span></div>
+    <div class="stat gold"><b id="s-top">–</b><span>best match</span></div>
+    <div class="stat"><b id="s-new">–</b><span>new in last run</span></div>
+  </section>
+
+  <form id="filters" class="bar">
+    <label class="search"><span aria-hidden="true">⌕</span><input id="q" type="search" placeholder="Search role or company   ( / )" autocomplete="off"></label>
+    <div class="chips" id="sources" role="group" aria-label="Job boards">
+      <button type="button" class="chip on" data-source="">All</button>
+      <button type="button" class="chip" data-source="linkedin">LinkedIn</button>
+      <button type="button" class="chip" data-source="indeed">Indeed</button>
+      <button type="button" class="chip" data-source="ziprecruiter">ZipRecruiter</button>
+    </div>
+    <label class="toggle"><input id="min" type="checkbox"><i></i><span>★ Recommended only</span></label>
+    <select id="days" aria-label="Time range"><option value="1">Last 24 hours</option><option value="7">Last 7 days</option><option value="30">Last 30 days</option><option value="">All time</option></select>
+    <select id="sort" aria-label="Sort"><option value="score">Best match</option><option value="new">Newest</option><option value="pay">Highest pay</option></select>
+    <a id="csv" class="btn ghost" href="api/export.csv">⬇ CSV</a>
+  </form>
+
+  <section id="top" class="topwrap" hidden></section>
+  <section id="rows" class="list" aria-live="polite"></section>
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <p id="empty" class="empty" hidden>No jobs match. Try widening the time range.</p>
+</main>
+<script src="app.js"></script>
+<script type="module" src="fx.js"></script>
+</body>
+</html>

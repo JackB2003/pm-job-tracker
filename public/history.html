@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark light">
+<title>History · PM Job Tracker</title>
+<link rel="icon" type="image/svg+xml" href="favicon.svg">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div class="aurora" aria-hidden="true"><i></i><i></i><i></i></div>
+<main>
+  <header class="hero">
+    <div class="brand">
+      <p class="eyebrow">PM Job Tracker</p>
+      <h1>His<span>tory</span></h1>
+      <p id="status" class="muted">Loading…</p>
+    </div>
+    <div class="hero-side"><div class="btns">
+      <a class="icon-btn" href="./" aria-label="Back to jobs" title="Back to jobs">←</a>
+      <button id="theme" class="icon-btn" type="button" aria-label="Toggle light and dark theme" title="Toggle theme">◐</button>
+    </div></div>
+  </header>
+
+  <h2 class="hist-title">Applied jobs</h2>
+  <section id="applied" class="hist-list" aria-live="polite"></section>
+  <p id="applied-empty" class="empty" hidden>Nothing marked as applied yet. Use ✓ Applied on a job to move it here.</p>
+
+  <h2 class="hist-title" id="rp-title" hidden>Hidden as reposts of jobs you applied to</h2>
+  <section id="reposts" class="hist-list"></section>
+
+  <h2 class="hist-title">Removed jobs</h2>
+  <section id="dismissed" class="hist-list" aria-live="polite"></section>
+  <p id="dismissed-empty" class="empty" hidden>Nothing removed yet. Use ✕ Not a fit on a job to move it here.</p>
+
+  <h2 class="hist-title">Past scans</h2>
+  <section id="runs" class="hist-runs"></section>
+</main>
+<div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+<script src="history.js"></script>
+</body>
+</html>

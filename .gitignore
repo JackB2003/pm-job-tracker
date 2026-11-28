@@ -1,0 +1,9 @@
+secrets/
+config.json
+data/
+logs/
+node_modules/
+*.db
+*.db-wal
+*.db-shm
+.env

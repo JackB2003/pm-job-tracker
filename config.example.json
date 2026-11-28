@@ -1,0 +1,13 @@
+{
+  "timezone": "America/New_York",
+  "morningHour": 8,
+  "afternoonHour": 15,
+  "keywords": ["Project Manager", "Project Support", "Project Management"],
+  "filters": {
+    "travel": true,
+    "bachelorsRequired": false,
+    "blockedTerms": ["construction", "data center"]
+  },
+  "candidateNotes": "I live in the US and can work here. Replace this line with anything your resume does not say.",
+  "models": { "screen": "haiku", "score": "sonnet" }
+}

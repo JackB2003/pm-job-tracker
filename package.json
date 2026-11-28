@@ -1,0 +1,18 @@
+{
+  "name": "pm-job-tracker",
+  "version": "1.0.0",
+  "description": "A daily scan of remote project manager jobs from LinkedIn, Indeed and ZipRecruiter, scored against your resume by Claude. Runs on your own machine.",
+  "license": "MIT",
+  "private": false,
+  "engines": { "node": ">=22.13" },
+  "scripts": {
+    "start": "node server.js",
+    "fetch": "node fetch.js",
+    "score": "node score.js",
+    "test": "node --test test/*.test.js",
+    "demo": "node demo/seed.js && JOBS_DB=data/demo.db node server.js",
+    "build:fx": "cd tools && npm ci && npm run build"
+  },
+  "repository": { "type": "git", "url": "git+https://github.com/JackB2003/pm-job-tracker.git" },
+  "keywords": ["job-search", "project-manager", "apify", "claude", "sqlite"]
+}

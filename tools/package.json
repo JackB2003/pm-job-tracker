@@ -1,0 +1,1 @@
+{"name":"job-tracker-fx-build","private":true,"description":"Bundles src/fx.js (three.js) into public/fx.js. Run: npm run build","scripts":{"build":"esbuild fx.src.js --bundle --minify --format=esm --target=es2020 --outfile=../public/fx.js"},"dependencies":{"esbuild":"^0.28.2","three":"^0.187.0"}}
